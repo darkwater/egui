@@ -174,6 +174,7 @@ fn install_keydown(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), J
             let modifiers = modifiers_from_kb_event(&event);
             if !modifiers.ctrl
                 && !modifiers.command
+                && !is_browser_tab_shortcut(runner, &event, &modifiers)
                 // When text agent is focused, it is responsible for handling input events
                 && !runner.text_agent.has_focus()
                 && let Some(text) = text_from_keyboard_event(&event)
@@ -200,6 +201,23 @@ fn install_keydown(runner_ref: &WebRunner, target: &EventTarget) -> Result<(), J
             on_keydown(event, runner);
         },
     )
+}
+
+/// Is this Alt+digit, which browsers on Linux and Windows use to switch to the n-th tab?
+///
+/// We don't turn these into [`egui::Event::Text`], so that the browser gets to handle them
+/// (text events have their default action prevented). On macOS, Option+digit types characters
+/// such as `¡`, and tabs are switched with Cmd+digit instead, so this is never true there.
+fn is_browser_tab_shortcut(
+    runner: &AppRunner,
+    event: &web_sys::KeyboardEvent,
+    modifiers: &egui::Modifiers,
+) -> bool {
+    modifiers.alt
+        && !modifiers.ctrl
+        && !modifiers.mac_cmd
+        && !runner.egui_ctx().os().is_mac()
+        && event.code().starts_with("Digit")
 }
 
 #[expect(clippy::needless_pass_by_value)] // So that we can pass it directly to `add_event_listener`
