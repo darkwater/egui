@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> Fork notice: this repo (github.com/darkwater/egui) is a mirror of
+> https://git.dark.red/forks/egui.
+>
+> The added commits are probably all made with AI for specific issues that I
+> have, so I don't feel particularly great about contributing them back
+> upstream. If you think I should contribute something anyway, please open an
+> issue on this repo on Github.
+
 # 🖌 egui: an easy-to-use GUI in pure Rust
 
 [<img alt="github" src="https://img.shields.io/badge/github-emilk/egui-8da0cb?logo=github" height="20">](https://github.com/emilk/egui)
